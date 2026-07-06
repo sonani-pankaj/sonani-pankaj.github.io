@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pankaj Sonani - Lead Software Engineer | AI & Cloud Systems</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --secondary: #00d4ff;
+            --accent: #ff6b6b;
+            --dark-bg: #0a0e27;
+            --card-bg: #1a1f3a;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border: #2a2f4a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-50%, -60%); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero .role {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Section */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Experience Section */
+        .experience-list {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .experience-item {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            border-left-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .experience-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .experience-location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .experience-description li {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-category h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(0, 102, 204, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.3rem;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary);
+        }
+
+        /* Education Section */
+        .education-list {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .education-degree {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .education-school {
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        .education-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Articles Section */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s;
+            padding: 2rem;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .article-title {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .article-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.1;
+            top: -10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 31, 58, 0.8);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        /* Certifications Section */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-badge {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .cert-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.2);
+        }
+
+        .cert-badge i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-name {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <i class="fas fa-code"></i> Pankaj Sonani
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pankaj Sonani</h1>
+            <p class="role">Lead Software Development Engineer @ Costco Wholesale</p>
+            <p class="subtitle">Architecting Modern Cloud Systems | AI Engineering & Developer Productivity</p>
+            
+            <div class="cta-buttons">
+                <a href="https://github.com/sonani-pankaj" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/in/pankaj-sonani" class="btn" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://aigrama.net" class="btn" target="_blank">
+                    <i class="fas fa-globe"></i> aigrama.net
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/sonani-pankaj" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/pankaj-sonani" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:pankaj@aigrama.net" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://aigrama.net" target="_blank" title="Website">
+                    <i class="fas fa-globe"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>As a Lead Software Development Engineer at Costco Wholesale, I specialize in designing and building scalable internal systems leveraging Java, Spring, Azure, MSSQL, and React. I work collaboratively with engineering, product, and infrastructure teams to deliver secure, enterprise-grade solutions.</p>
+                
+                <p>With extensive experience in artificial intelligence, technical leadership, and systems engineering, my work focuses on creating high-performance, reliable, and cleanly designed solutions. My mission is to empower teams through innovative, human-centered software systems that enhance productivity and ensure seamless scalability.</p>
+
+                <p>My core expertise includes leading architectural decisions for high-traffic applications, advancing developer workflows through AI-assisted coding, automated testing, and CI/CD optimizations. I'm passionate about learning new technologies and sharing knowledge with my team.</p>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Certifications</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">449</div>
+                    <div class="stat-label">LinkedIn Followers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="experience-list">
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Lead Software Development Engineer</div>
+                        <div class="experience-company">Costco Wholesale</div>
+                    </div>
+                    <div class="experience-period">Aug 2025 - Present</div>
+                </div>
+                <div class="experience-location">Issaquah, Washington, United States</div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Designed and built scalable internal systems using Java, Spring, Azure, MSSQL, React</li>
+                        <li>Improved developer workflows by integrating AI-assisted coding, automated testing, and CI/CD optimizations</li>
+                        <li>Lead architecture decisions for high-traffic applications, focusing on performance, reliability, and clean design</li>
+                        <li>Collaborated across engineering, product, and infrastructure teams to deliver secure, enterprise-grade solutions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Lead Java Developer</div>
+                        <div class="experience-company">T-Mobile (via Encore Consulting)</div>
+                    </div>
+                    <div class="experience-period">Jul 2018 - Feb 2025 (6+ years)</div>
+                </div>
+                <div class="experience-location">Multiple Locations</div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Led professional software engineering practices for full software development life cycle</li>
+                        <li>Designed and maintained full-stack internet-scale web applications on cloud environments</li>
+                        <li>Built services using AWS Lambda, SQS, and multiple database technologies</li>
+                        <li>Implemented RESTful APIs, infrastructure automation, and test automation at scale</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Lead Java Developer & Solution Architect</div>
+                        <div class="experience-company">Carnival Cruise Lines</div>
+                    </div>
+                    <div class="experience-period">Oct 2016 - Jun 2018</div>
+                </div>
+                <div class="experience-location">Chicago, Illinois</div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Created REST client orchestrating Web Application, Android, iOS apps and DMU devices</li>
+                        <li>Led development team of 10+ engineers with best practices and design patterns</li>
+                        <li>Built enterprise-grade, fault-tolerant, cloud-ready containerized microservices</li>
+                        <li>Created and implemented CI/CD pipeline for continuous deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="experience-title">Senior Java Developer</div>
+                        <div class="experience-company">CompuSystems, Inc.</div>
+                    </div>
+                    <div class="experience-period">Sep 2013 - Oct 2016</div>
+                </div>
+                <div class="experience-location">Downers Grove, IL</div>
+                <div class="experience-description">
+                    <ul>
+                        <li>Developed 100+ dynamic reports using Jasper library with PDF, Excel exports</li>
+                        <li>Implemented full-stack solutions with Java, Spring, Hibernate, AngularJS</li>
+                        <li>Worked in Agile environment with comprehensive testing methodologies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3><i class="fas fa-laptop-code"></i> Backend Development</h3>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Spring Framework</span>
+                <span class="skill-tag">Spring Boot</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">Microservices</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python</span>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
+                <span class="skill-tag">Azure</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">CI/CD</span>
+                <span class="skill-tag">Terraform</span>
+                <span class="skill-tag">Lambda</span>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> Databases</h3>
+                <span class="skill-tag">MSSQL</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Elasticsearch</span>
+                <span class="skill-tag">Redis</span>
+                <span class="skill-tag">Kafka</span>
+                <span class="skill-tag">CouchDB</span>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-paint-brush"></i> Frontend Development</h3>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Angular</span>
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">Responsive Design</span>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-brain"></i> AI & ML</h3>
+                <span class="skill-tag">RAG Systems</span>
+                <span class="skill-tag">LLMs</span>
+                <span class="skill-tag">Prompt Engineering</span>
+                <span class="skill-tag">AI Governance</span>
+                <span class="skill-tag">Ollama</span>
+                <span class="skill-tag">Gemma</span>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">JIRA</span>
+                <span class="skill-tag">Jenkins</span>
+                <span class="skill-tag">Maven</span>
+                <span class="skill-tag">Gradle</span>
+                <span class="skill-tag">SonarQube</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        <div class="education-list">
+            <div class="education-item">
+                <div class="education-degree"><i class="fas fa-graduation-cap"></i> Master of Computer Applications (MCA)</div>
+                <div class="education-school">Roosevelt University</div>
+                <div class="education-period">2016 - 2018</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-degree"><i class="fas fa-graduation-cap"></i> Bachelor of Science - Computer Information Systems</div>
+                <div class="education-school">DeVry University - Illinois</div>
+                <div class="education-period">2010 - 2013 | GPA: 3.7 | Graduated with Honors</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-degree"><i class="fas fa-certificate"></i> Full Stack Web Development Certification</div>
+                <div class="education-school">freeCodeCamp</div>
+                <div class="education-period">2018 - 2019</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-degree"><i class="fas fa-graduation-cap"></i> Bachelor of Commerce</div>
+                <div class="education-school">Sardar Patel University</div>
+                <div class="education-period">2000 - 2004</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles">
+        <h2>Articles & Publications</h2>
+        <div class="articles-grid">
+            <article class="article-card">
+                <div class="article-title">What is RAG and How Does It Work?</div>
+                <div class="article-date"><i class="fas fa-calendar"></i> Jul 5, 2026</div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-title">Types of RAG: A Simple Guide for AI Beginners</div>
+                <div class="article-date"><i class="fas fa-calendar"></i> Jul 4, 2026</div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-title">How a "Modelfile" Customizes an LLM Without Changing Its Brain</div>
+                <div class="article-date"><i class="fas fa-calendar"></i> Jul 3, 2026</div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2>Certifications & Learning</h2>
+        <div class="certifications-grid">
+            <div class="cert-badge">
+                <i class="fas fa-trophy"></i>
+                <div class="cert-name">Run AI Locally with Gemma and Ollama</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-chart-line"></i>
+                <div class="cert-name">Leadership: Practical Skills</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-cube"></i>
+                <div class="cert-name">Gradle for Java-Based Applications</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-code-branch"></i>
+                <div class="cert-name">8 Git Commands You Should Know</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-database"></i>
+                <div class="cert-name">Programming Foundations: Databases</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-leaf"></i>
+                <div class="cert-name">Spring 5.0 and Spring Boot 2.0</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-code"></i>
+                <div class="cert-name">Software Architecture Foundations</div>
+            </div>
+            <div class="cert-badge">
+                <i class="fas fa-python"></i>
+                <div class="cert-name">Learning Python with PyCharm</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2>Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p class="testimonial-text">"Pankaj is a top Java engineer with rock-solid knowledge of system architecture and microservices. He is dependable for project delivery and has impeccable work ethics. Working with him for 1 year at Carnival was great team play."</p>
+                <p class="testimonial-author">— Pedro Morales</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"I have worked with Pankaj during projects at Carnival Cruise Lines and T-Mobile. He's very enthusiastic and inquisitive, making him a great professional to work with. Highly experienced with Java, Spring, Kafka, NoSQL Dbs, Docker, Kubernetes and AWS services."</p>
+                <p class="testimonial-author">— Marco Scandurra</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Pankaj reported to me at Xevo on hospitality backend services. He demonstrated solid productivity in Java, smart troubleshooting abilities, and great communication skills. I trust him to produce quality work and collaborate effectively with teams."</p>
+                <p class="testimonial-author">— Hil Liao</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">"Pankaj is an outstanding talent able to pivot onto any software development effort with relative ease. He has a passion for learning new things and keeping up with the latest technology. I would highly recommend him for any lead/senior position."</p>
+                <p class="testimonial-author">— Technology Leadership</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Let's Connect</h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                I'm always interested in hearing about new opportunities, technologies, and interesting projects. Feel free to reach out!
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:pankaj@aigrama.net" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Email Me
+                </a>
+                <a href="https://linkedin.com/in/pankaj-sonani" class="btn" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/sonani-pankaj" class="btn" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Pankaj Sonani. All rights reserved.</p>
+        <p>
+            <a href="https://github.com/sonani-pankaj" target="_blank" style="color: var(--secondary); text-decoration: none;">GitHub</a> | 
+            <a href="https://linkedin.com/in/pankaj-sonani" target="_blank" style="color: var(--secondary); text-decoration: none;">LinkedIn</a> | 
+            <a href="https://aigrama.net" target="_blank" style="color: var(--secondary); text-decoration: none;">aigrama.net</a>
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Mobile navigation toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+    </script>
+</body>
+</html>
